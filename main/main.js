@@ -1,16 +1,39 @@
-var harvestFunctions = require('harvestFunctions');
-var buildFunctions = require('buildFunctions');
+const harvestFunctions = require('harvestFunctions');
+const buildFunctions = require('buildFunctions');
 
-var base = Game.spawns.Amon;
+const base = Object.values(Game.spawns)[0];
 
 
-// --------------------
+// ════════════════════════════════════════════════════════════════════
 // Flags
-// --------------------
-var Energy_Main = Game.flags.Energy_Main;
-var Energy_Extra = Game.flags.Energy_Extra;
-var BuildTask = Game.flags.BuildTask;
-var CarryTask = Game.flags.CarryTask;
+// ════════════════════════════════════════════════════════════════════
+const Energy_Main = Game.flags.Energy_Main;
+const Energy_Extra = Game.flags.Energy_Extra;
+const BuildTask = Game.flags.BuildTask;
+const CarryTask = Game.flags.CarryTask;
+
+const economicCreeps = {
+    harvesters: {
+        creeps: [],
+        count: 2
+    },
+
+    carriers: {
+        creeps: [],
+        count: 2
+    },
+
+    builders: {
+        creeps: [],
+        count: 2
+    },
+
+    updaters: {
+        creeps: [],
+        count: 1
+    }
+};
+
 
 
 /*
@@ -19,13 +42,13 @@ WORK 100
 CARRY 50
 */
 
-// --------------------
+// ════════════════════════════════════════════════════════════════════
 // Create base creeps
-// --------------------
+// ════════════════════════════════════════════════════════════════════
 if(base.room.energyAvailable < 850) {
     console.log(1)
     // Base Updater - 200 - (WORK 100 | CARRY 50 | MOVE 50)
-    base.spawnCreep([WORK, CARRY, MOVE], "Creep_7", {memory: {task: 'afk', role: 'updater'}});
+    base.spawnCreep([WORK, CARRY, MOVE], "Creep_7", {memory: {task: 'afk', role: 'updater', rank: 'basic'}});
     // Builder 2 - 200 - (WORK 100 | CARRY 50 | MOVE 50)
     base.spawnCreep([WORK, CARRY, MOVE], "Creep_6", {memory: {task: 'afk', role: 'builder'}});
     // Carrier 2 - 100 ___ (CARRY 50 | MOVE 50)
@@ -43,7 +66,7 @@ if(base.room.energyAvailable < 850) {
 else {
     console.log(2)
     // Good Updater - 850 - (WORK 100 | WORK 100 | WORK 100 | WORK 100 | WORK 100 | CARRY 50 | CARRY 50 | CARRY 50 | MOVE 50 | MOVE 50)
-    base.spawnCreep([WORK, WORK, WORK, WORK, WORK, CARRY, CARRY, CARRY, MOVE, MOVE], "Creep_7", {memory: {task: 'afk', role: 'updater'}});
+    base.spawnCreep([WORK, WORK, WORK, WORK, WORK, CARRY, CARRY, CARRY, MOVE, MOVE], "Creep_7", {memory: {task: 'afk', role: 'updater', rank: 'standard'}});
     // Good Builder - 850 - (WORK 100 | WORK 100 | WORK 100 | WORK 100 | WORK 100 | CARRY 50 | CARRY 50 | CARRY 50 | MOVE 50 | MOVE 50 | MOVE 50 | MOVE 50)
     base.spawnCreep([WORK, WORK,  WORK,  WORK,  WORK, CARRY,  CARRY,  CARRY, MOVE, MOVE, MOVE, MOVE], "Creep_6", {memory: {task: 'afk', role: 'builder'}});
     // Good Carrier - 600 ___ (CARRY 50 | CARRY 50 | CARRY 50 | CARRY 50 | CARRY 50 | CARRY 50 | CARRY 50 | CARRY 50 | CARRY 50 | CARRY 50 | MOVE 50 | MOVE 50)
@@ -62,9 +85,9 @@ console.log("Максимум энергии: ", base.room.energyCapacityAvailab
 console.log("Текущий уровень энергии: ", base.room.energyAvailable);
 console.log("Количество крипов: ", Object.keys(Game.creeps).length);
 
-// --------------------
+// ════════════════════════════════════════════════════════════════════
 // Harvesters
-// --------------------
+// ════════════════════════════════════════════════════════════════════
 var sHarvester = Game.creeps.Creep_1;
 if(sHarvester !== undefined) {
     if (sHarvester.memory.task == 'afk') {
@@ -90,9 +113,9 @@ if(sHarvester1 !== undefined) {
 }
 
 
-// --------------------
+// ════════════════════════════════════════════════════════════════════
 // Carriers
-// --------------------
+// ════════════════════════════════════════════════════════════════════
 var sCarrier1 = Game.creeps.Creep_2;
 if(sCarrier1 !== undefined) {
     if (sCarrier1.memory.task == 'afk' && (sCarrier1.store.getUsedCapacity() == 0)) {
@@ -134,9 +157,9 @@ if(sCarrier2 !== undefined) {
 }
 
 
-// --------------------
+// ════════════════════════════════════════════════════════════════════
 // Builder
-// --------------------
+// ════════════════════════════════════════════════════════════════════
 var sBuilder1 = Game.creeps.Creep_3;
 if(sBuilder1 !== undefined) {
     if ((sBuilder1.memory.task == 'afk') && (sBuilder1.store.getUsedCapacity() == 0)) {
@@ -178,9 +201,9 @@ if(sBuilder2 !== undefined) {
 }
 
 
-// --------------------
+// ════════════════════════════════════════════════════════════════════
 // Updaters
-// --------------------
+// ════════════════════════════════════════════════════════════════════
 var sUpdater = Game.creeps.Creep_7;
 if(sUpdater !== undefined) {
     if ((sUpdater.memory.task == 'afk') && (sUpdater.store.getUsedCapacity() == 0)) {
